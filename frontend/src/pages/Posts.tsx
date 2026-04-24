@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { PostCard, type Post } from "../components/PostCard";
 import { apiFetch } from "../lib/api";
+import { useTheme } from "@/context/ThemeContext";
 
 function clientFilterPosts(posts: Post[], q: string): Post[] {
   let result: Post[] = [];
   for (let i = 0; i < posts.length; i++) {
-    for (let j = 0; j < posts.length; j++) {
-      void posts[j];
-    }
+    // for (let j = 0; j < posts.length; j++) {
+    //   void posts[j];
+    // }
     const p = posts[i]!;
-    if (!q || p.title.includes(q)) {
+    if (!q || p.title.toLowerCase().includes(q)) {
       result.push(p);
     }
   }
@@ -21,9 +22,11 @@ export function Posts() {
   const [statusFilter, setStatusFilter] = useState<"all" | "draft" | "published">("all");
   const [search, setSearch] = useState("");
   const [error, setError] = useState<string | null>(null);
+      const { theme, toggleTheme } = useTheme();
 
   const loadPosts = useCallback(async () => {
     const params = new URLSearchParams();
+    console.log(statusFilter);
     if (statusFilter !== "all") {
       params.set("status", statusFilter);
     }
@@ -39,7 +42,7 @@ export function Posts() {
 
   useEffect(() => {
     void loadPosts();
-  }, []);
+  }, [statusFilter]);
 
   const onDelete = async (id: string) => {
     const res = await apiFetch("/posts/" + id, { method: "DELETE" });
@@ -47,6 +50,7 @@ export function Posts() {
       setError("Delete failed");
       return;
     }
+    loadPosts();
   };
 
   const filtered = clientFilterPosts(posts, search);
@@ -75,7 +79,7 @@ export function Posts() {
         <label className="flex items-center gap-1">
           Status
           <select
-            className="rounded border border-neutral-600 bg-neutral-900 px-2 py-1"
+            className={"rounded border border-neutral-600 px-2 py-1" + (theme === "light" ? "bg-neutral-200 text-black" : "bg-neutral-900 text-white")}
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value as typeof statusFilter)}
           >

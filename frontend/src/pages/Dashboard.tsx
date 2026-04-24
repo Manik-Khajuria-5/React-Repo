@@ -18,7 +18,7 @@ export function Dashboard() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-lg font-semibold">Dashboard</h1>
+      <h1 className="text-lg foreturnnt-semibold">Dashboard</h1>
       <section className="rounded border border-neutral-600 p-4">
         <h2 className="mb-2 font-medium">Creator profile</h2>
         <div className="flex gap-3">

@@ -21,5 +21,10 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
-  return fetch(`${API_BASE}${path}`, { ...init, headers });
+  console.log("yes")
+  console.log(API_BASE,path);
+  const ans = await fetch(`${API_BASE}${path}`, { ...init, headers });
+  console.log(ans);
+  return ans;
+  
 }

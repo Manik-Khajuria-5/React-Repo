@@ -34,7 +34,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
+    setLoading(true);
     const res = await apiFetch("/auth/me");
+    setLoading(false);
+    console.log("yes")
     if (!res.ok) return;
     const data = (await res.json()) as { user: User };
     setUser(data.user);
@@ -73,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem("ch_token");
+    localStorage.removeItem("creatorhub_token");
     setUser(null);
     setTokenState(null);
   }, []);
